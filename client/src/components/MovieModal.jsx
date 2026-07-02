@@ -131,7 +131,7 @@ const MovieModal = ({ movie, onClose, trailerId }) => {
                     `/${type}/${id}/videos?api_key=${API_KEY}&language=en-US`
                 );
                 if (request.data.results.length === 0) throw new Error("No videos");
-            } catch (e) {
+            } catch {
                 // Retry with other type
                 const otherType = type === 'movie' ? 'tv' : 'movie';
                 // alert(`Debug: First try failed. Retrying as ${otherType}`);

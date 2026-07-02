@@ -1,12 +1,14 @@
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
+const path = require('path');
+
+// Load environment variables
+dotenv.config({ path: path.join(__dirname, '.env') });
+
 const db = require('./db');
 const authRoutes = require('./routes/auth');
 const favoritesRoutes = require('./routes/favorites');
-
-// Load environment variables
-dotenv.config();
 
 // Initialize Express
 const app = express();

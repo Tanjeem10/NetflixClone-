@@ -148,12 +148,12 @@ const Browse = () => {
                             >
                                 <img
                                     src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-                                    alt={movie.title}
+                                    alt={movie.title || movie.name}
                                     className="rounded-sm w-full h-auto object-cover shadow-md group-hover:shadow-xl"
                                     loading="lazy"
                                 />
                                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-sm flex items-end p-2 border-2 border-transparent group-hover:border-gray-500">
-                                    <p className="text-white text-[10px] md:text-xs font-bold drop-shadow-md truncate w-full">{movie.title}</p>
+                                    <p className="text-white text-[10px] md:text-xs font-bold drop-shadow-md truncate w-full">{movie.title || movie.name}</p>
                                 </div>
                             </div>
                         )

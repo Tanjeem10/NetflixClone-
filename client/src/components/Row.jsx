@@ -53,7 +53,7 @@ const Row = ({ title, fetchUrl, isLargeRow }) => {
                                 <img
                                     className={`w-full object-cover rounded-md ${isLargeRow ? "h-60" : "h-28"}`}
                                     src={`${base_url}${isLargeRow ? movie.poster_path : movie.backdrop_path}`}
-                                    alt={movie.name}
+                                    alt={movie.title || movie.name}
                                     loading="lazy"
                                 />
                                 <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black via-black/80 to-transparent rounded-b-md opacity-0 group-hover:opacity-100 transition-opacity duration-300">

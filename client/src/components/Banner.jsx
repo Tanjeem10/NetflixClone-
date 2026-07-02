@@ -12,7 +12,7 @@ const Banner = () => {
 
     useEffect(() => {
         async function fetchData() {
-            const request = await axios.get(requests.fetchNetflixOriginals);
+            await axios.get(requests.fetchNetflixOriginals);
             const trendingRequest = await axios.get(requests.fetchTrending);
 
             const randomMovie = trendingRequest.data.results[
@@ -89,7 +89,7 @@ const Banner = () => {
                     `/${type}/${movie.id}/videos?api_key=${import.meta.env.VITE_TMDB_API_KEY}&language=en-US`
                 );
                 if (request.data.results.length === 0) throw new Error("No videos");
-            } catch (e) {
+            } catch {
                 const otherType = type === 'movie' ? 'tv' : 'movie';
                 request = await axios.get(
                     `/${otherType}/${movie.id}/videos?api_key=${import.meta.env.VITE_TMDB_API_KEY}&language=en-US`
