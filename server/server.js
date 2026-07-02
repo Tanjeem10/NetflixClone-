@@ -45,26 +45,30 @@ const initDb = async () => {
                 movie_id VARCHAR(50) NOT NULL,
                 title VARCHAR(255) NOT NULL,
                 poster_path TEXT,
+                media_type VARCHAR(20) DEFAULT 'movie',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 UNIQUE(user_id, movie_id)
             )
         `);
 
+        // Migration: add media_type column if table already exists without it
+        await db.query("ALTER TABLE favorites ADD COLUMN IF NOT EXISTS media_type VARCHAR(20) DEFAULT 'movie'");
+
         console.log('PostgreSQL connected and tables verified');
     } catch (err) {
         console.error('Error connecting to database or creating table:', err);
-        process.exit(1);
     }
 };
 
-// Start Server
+// Initialize DB on cold start (works in both local and serverless)
+initDb().catch(err => console.error('DB init failed:', err));
+
+// Start Server (only when running locally, not on Vercel)
 const PORT = process.env.PORT || 5000;
 
 if (process.env.NODE_ENV !== 'production') {
-    initDb().then(() => {
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
-        });
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
     });
 }
 
